@@ -2,6 +2,13 @@
 
 Ứng dụng quản lý công việc lưu trữ cục bộ bền vững trên thiết bị bằng `expo-sqlite`, hỗ trợ đầy đủ thao tác CRUD (thêm, đọc, sửa, xóa), đánh dấu hoàn thành, lọc trạng thái và tìm kiếm.
 
+## Hình ảnh giao diện
+> Ảnh chụp thực tế từ ứng dụng chạy trên **Expo Web (khung màn hình di động 390×844)** sử dụng `expo-sqlite` (WASM) qua `metro.config.js`. Vẫn cần kiểm thử lưu bền vững trên thiết bị thật Android/iOS (thoát hẳn app rồi mở lại).
+
+| Danh sách công việc | Chế độ đang chỉnh sửa | Lọc "Chưa xong" |
+| :---: | :---: | :---: |
+| ![Danh sách công việc](screenshots/01-tasks-list.png) | ![Đang chỉnh sửa công việc](screenshots/02-task-editing.png) | ![Bộ lọc Chưa xong](screenshots/03-task-filter.png) |
+
 ## Chức năng
 
 ### Đã hoàn thành
