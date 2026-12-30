@@ -140,35 +140,41 @@ export default function App() {
   };
 
   const handleConfirmDelete = (task) => {
-    Alert.alert(
-      'Xóa công việc',
-      `Bạn có chắc muốn xóa "${task.title}" khỏi thiết bị?`,
-      [
-        { text: 'Hủy', style: 'cancel' },
-        {
-          text: 'Xóa',
-          style: 'destructive',
-          onPress: async () => {
-            setError('');
-            try {
-              await deleteTask(task.id);
-              if (editingTaskId === task.id) {
-                setEditingTaskId(null);
-                setInputText('');
-                setFormError('');
-              }
-              await refreshTasks();
-            } catch (err) {
-              setError(
-                `Không thể xóa công việc: ${
-                  err instanceof Error ? err.message : 'Lỗi SQLite'
-                }`
-              );
-            }
-          },
-        },
-      ]
-    );
+    const performDelete = async () => {
+      setError('');
+      try {
+        await deleteTask(task.id);
+        if (editingTaskId === task.id) {
+          setEditingTaskId(null);
+          setInputText('');
+          setFormError('');
+        }
+        await refreshTasks();
+      } catch (err) {
+        setError(
+          `Không thể xóa công việc: ${
+            err instanceof Error ? err.message : 'Lỗi SQLite'
+          }`
+        );
+      }
+    };
+
+    const message = `Bạn có chắc muốn xóa "${task.title}" khỏi thiết bị?`;
+    if (Platform.OS === 'web') {
+      if (globalThis.confirm?.(message)) {
+        performDelete();
+      }
+      return;
+    }
+
+    Alert.alert('Xóa công việc', message, [
+      { text: 'Hủy', style: 'cancel' },
+      {
+        text: 'Xóa',
+        style: 'destructive',
+        onPress: performDelete,
+      },
+    ]);
   };
 
   const completedCount = useMemo(

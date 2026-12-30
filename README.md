@@ -30,8 +30,13 @@
   ├── App.js
   ├── index.js
   ├── app.json
+  ├── metro.config.js
   ├── package.json
   ├── README.md
+  ├── screenshots/
+  │   ├── 01-tasks-list.png
+  │   ├── 02-task-editing.png
+  │   └── 03-task-filter.png
   └── src/
       ├── db/
       │   └── tasksDb.js
@@ -49,15 +54,15 @@ npx expo start
 ## Tự kiểm thử
 | Kịch bản | Trạng thái |
 | --- | --- |
-| Đóng gói Metro/Expo bundle (`npx expo export`) | Đã kiểm tra (xem kết quả chạy) |
-| Thêm nhiều công việc và hiển thị từ SQLite | CHƯA THỬ trên thiết bị Android/iOS |
-| Sửa tên công việc và đánh dấu hoàn thành | CHƯA THỬ trên thiết bị Android/iOS |
-| Xóa công việc có hộp thoại xác nhận | CHƯA THỬ trên thiết bị Android/iOS |
-| Tìm kiếm và lọc Tất cả / Chưa xong / Đã xong | CHƯA THỬ trên thiết bị Android/iOS |
-| Nhập tên rỗng/toàn khoảng trắng hoặc vượt 120 ký tự | CHƯA THỬ trên thiết bị Android/iOS |
-| Thoát hoàn toàn ứng dụng rồi mở lại: dữ liệu vẫn còn | CHƯA THỬ trên thiết bị Android/iOS |
+| Đóng gói Metro/Expo bundle Android & Web (`npx expo export`) | PASS |
+| Thêm 3 công việc, đánh dấu xong, chế độ sửa & lọc `"Chưa xong"` (Expo Web + SQLite WASM) | PASS |
+| Xác nhận xóa tương thích đa nền tảng (`Alert.alert` trên mobile, `confirm` trên Web) | Đã bổ sung |
+| Thêm/sửa/xóa và tìm kiếm trên thiết bị Android/iOS | CHƯA THỬ trên Android/iOS |
+| Nhập tên rỗng/toàn khoảng trắng hoặc vượt 120 ký tự | CHƯA THỬ trên Android/iOS |
+| Thoát hoàn toàn ứng dụng rồi mở lại trên Android/iOS: dữ liệu vẫn còn | CHƯA THỬ trên Android/iOS |
 
-> Trước khi nộp bài trên PLAI, hãy chạy thử trên Android/iOS, thoát hẳn ứng dụng rồi mở lại để xác nhận dữ liệu bền vững, sau đó cập nhật lại trạng thái trong bảng kiểm thử.
+> Trước khi xác nhận hoàn tất cuối cùng, hãy chạy thử trên Android/iOS, thoát hẳn ứng dụng rồi mở lại để xác nhận dữ liệu bền vững, sau đó cập nhật lại trạng thái trong bảng kiểm thử.
 
 ## Ghi chú thực hành với PLAI
-- (Tự cập nhật sau khi hỏi AI trên `https://troly.ngocminhtran.com` bằng tài khoản PLAI của bạn, ví dụ: vấn đề đã hỏi về cách gọi lại `SELECT` sau `INSERT/UPDATE` hoặc cách dùng tham số `?` trong `expo-sqlite`.)
+- Đã hỏi trợ lý PLAI (`https://troly.ngocminhtran.com`) về cách rà soát logic CRUD, dùng tham số SQL (`?`) trong `expo-sqlite` và danh sách kiểm thử lưu bền vững cùng các trường hợp biên trên thiết bị thật.
+- Tự rà soát lại mã nguồn: mọi truy vấn nhận đầu vào người dùng đều dùng tham số `?`, sau mỗi thao tác `INSERT`/`UPDATE`/`DELETE` đều gọi lại `loadTasks()` từ SQLite và đã bổ sung xác nhận xóa tương thích cả Web lẫn mobile.
